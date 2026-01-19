@@ -1,0 +1,119 @@
+<div class="product-list-container">
+  <!-- Header con logo -->
+  <app-header></app-header>
+
+  <!-- Contenedor principal con fondo gris -->
+  <div class="main-content">
+    <div class="content-wrapper">
+    <!-- Búsqueda y botón agregar -->
+    <div class="toolbar">
+      <input
+        type="text"
+        class="search-input"
+        placeholder="Search..."
+        [(ngModel)]="searchTerm"
+        (ngModelChange)="onSearchChange()"
+      />
+      <button class="btn-primary" (click)="addProduct()">Agregar</button>
+    </div>
+
+    <!-- Mensajes de error -->
+    <div *ngIf="error()" class="error-message">
+      {{ error() }}
+    </div>
+
+    <!-- Loading spinner -->
+    <div *ngIf="loading()" class="loading">
+      <p>Cargando productos...</p>
+    </div>
+
+    <!-- Contenedor blanco para tabla y paginación -->
+    <div class="table-pagination-wrapper">
+      <!-- Tabla de productos -->
+      <div *ngIf="!loading() && displayedProducts().length > 0" class="table-container">
+    <table class="products-table">
+      <thead>
+        <tr>
+          <th>Logo</th>
+          <th>Nombre del producto</th>
+          <th>Descripción</th>
+          <th>Fecha de liberación</th>
+          <th>Fecha de reestructuración</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let product of displayedProducts()">
+          <td>
+            <img [src]="product.logo" [alt]="product.name" class="product-logo" />
+          </td>
+          <td>{{ product.name }}</td>
+          <td>{{ product.description }}</td>
+          <td>{{ formatDate(product.date_release) }}</td>
+          <td>{{ formatDate(product.date_revision) }}</td>
+          <td class="actions-cell">
+            <button class="btn-menu" (click)="openContextMenu(product.id)">
+              ⋮
+            </button>
+            <!-- Menú contextual -->
+            <div *ngIf="showContextMenu() && selectedProductId() === product.id" class="context-menu">
+              <button class="menu-item" (click)="editProduct(product.id)">
+                Editar
+              </button>
+              <button class="menu-item" (click)="deleteProduct(product.id)">
+                Eliminar
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Mensaje cuando no hay productos -->
+  <div *ngIf="!loading() && displayedProducts().length === 0" class="no-results">
+    <p>No se encontraron productos.</p>
+  </div>
+
+  <!-- Paginación -->
+  <div *ngIf="!loading() && filteredProducts().length > 0" class="pagination">
+    <div class="pagination-info">
+      <span>{{ filteredProducts().length }} Resultados</span>
+    </div>
+    <div class="pagination-controls">
+      <button
+        class="btn-pagination"
+        [disabled]="currentPage() === 0"
+        (click)="previousPage()"
+      >
+        &lt;
+      </button>
+      <button
+        class="btn-pagination"
+        [disabled]="currentPage() >= totalPages() - 1"
+        (click)="nextPage()"
+      >
+        &gt;
+      </button>
+      <select [(ngModel)]="pageSize" (ngModelChange)="onPageSizeChange()" class="page-size-select">
+        <option *ngFor="let size of pageSizeOptions" [value]="size">
+          {{ size }}
+        </option>
+      </select>
+    </div>
+  </div>
+    </div>
+    </div>
+  </div>
+</div>
+
+<!-- Backdrop para cerrar menú contextual -->
+<div *ngIf="showContextMenu()" class="backdrop" (click)="closeContextMenu()"></div>
+
+<!-- Modal de eliminación -->
+<app-delete-modal
+  [show]="showDeleteModal()"
+  [productName]="productToDelete()?.name || ''"
+  (confirm)="confirmDelete()"
+  (cancel)="cancelDelete()"
+></app-delete-modal>

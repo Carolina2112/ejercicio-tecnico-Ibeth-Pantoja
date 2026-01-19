@@ -1,0 +1,9 @@
+<svg width="200" height="60" xmlns="http://www.w3.org/2000/svg">
+  <!-- Fondo amarillo -->
+  <rect width="200" height="60" fill="#FFD700"/>
+
+  <!-- Texto Banco Pichincha -->
+  <text x="100" y="35" font-family="Arial, sans-serif" font-size="20" font-weight="bold" text-anchor="middle" fill="#000000">
+    BANCO PICHINCHA
+  </text>
+</svg>

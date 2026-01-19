@@ -1,0 +1,150 @@
+<div class="form-container">
+  <!-- Header -->
+  <app-header></app-header>
+
+  <!-- Contenedor principal con fondo gris -->
+  <div class="main-content">
+    <div class="content-wrapper">
+      <div class="form-wrapper">
+    <!-- Botón de regreso -->
+    <button type="button" class="btn-back" (click)="onCancel()">
+      &lt;
+    </button>
+
+    <h2 class="form-title">
+      {{ isEditMode() ? 'Editar Producto' : 'Formulario de Registro' }}
+    </h2>
+    <hr class="title-divider" />
+
+    <!-- Mensaje de error -->
+    <div *ngIf="error()" class="error-message">
+      {{ error() }}
+    </div>
+
+    <!-- Loading -->
+    <div *ngIf="loading()" class="loading">
+      <p>Procesando...</p>
+    </div>
+
+    <!-- Formulario -->
+    <form [formGroup]="productForm" (ngSubmit)="onSubmit()" class="product-form" *ngIf="!loading()">
+    <!-- Primera fila: ID y Nombre -->
+    <div class="form-row">
+      <div class="form-group">
+        <label for="id" class="form-label">ID</label>
+        <input
+          type="text"
+          id="id"
+          formControlName="id"
+          class="form-control"
+          [class.error]="hasError('id')"
+          placeholder="Ingrese el ID del producto"
+        />
+        <span *ngIf="hasError('id')" class="error-text">
+          {{ getErrorMessage('id') }}
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="name" class="form-label">Nombre</label>
+        <input
+          type="text"
+          id="name"
+          formControlName="name"
+          class="form-control"
+          [class.error]="hasError('name')"
+          placeholder="Ingrese el nombre del producto"
+        />
+        <span *ngIf="hasError('name')" class="error-text">
+          {{ getErrorMessage('name') }}
+        </span>
+      </div>
+    </div>
+
+    <!-- Segunda fila: Descripción y Logo -->
+    <div class="form-row">
+      <div class="form-group">
+        <label for="description" class="form-label">Descripción</label>
+        <input
+          type="text"
+          id="description"
+          formControlName="description"
+          class="form-control"
+          [class.error]="hasError('description')"
+          placeholder="Ingrese la descripción del producto"
+        />
+        <span *ngIf="hasError('description')" class="error-text">
+          {{ getErrorMessage('description') }}
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="logo" class="form-label">Logo</label>
+        <input
+          type="text"
+          id="logo"
+          formControlName="logo"
+          class="form-control"
+          [class.error]="hasError('logo')"
+          placeholder="Ingrese la URL del logo"
+        />
+        <span *ngIf="hasError('logo')" class="error-text">
+          {{ getErrorMessage('logo') }}
+        </span>
+      </div>
+    </div>
+
+    <!-- Tercera fila: Fecha de Liberación y Fecha de Revisión -->
+    <div class="form-row">
+      <div class="form-group">
+        <label for="date_release" class="form-label">Fecha Liberación</label>
+        <input
+          type="date"
+          id="date_release"
+          formControlName="date_release"
+          class="form-control"
+          [class.error]="hasError('date_release')"
+        />
+        <span *ngIf="hasError('date_release')" class="error-text">
+          {{ getErrorMessage('date_release') }}
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="date_revision" class="form-label">Fecha Revisión</label>
+        <input
+          type="date"
+          id="date_revision"
+          formControlName="date_revision"
+          class="form-control"
+          [class.error]="hasError('date_revision')"
+        />
+        <span *ngIf="hasError('date_revision')" class="error-text">
+          {{ getErrorMessage('date_revision') }}
+        </span>
+      </div>
+    </div>
+
+    <!-- Botones -->
+    <div class="form-actions">
+      <button
+        type="button"
+        class="btn-secondary"
+        (click)="onReset()"
+        [disabled]="loading"
+      >
+        Reiniciar
+      </button>
+      <button
+        type="submit"
+        class="btn-primary"
+        [disabled]="productForm.invalid || loading()"
+      >
+        {{ isEditMode() ? 'Actualizar' : 'Enviar' }}
+      </button>
+    </div>
+  </form>
+      </div>
+    </div>
+    </div>
+</div>
